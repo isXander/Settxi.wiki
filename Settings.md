@@ -121,3 +121,11 @@ var myString by string("Hello, World!") {
 }
 ```
 
+## File Setting
+A simple setting that stores a `java.io.File` with no additional properties.
+```kt
+var myFile by file(File("C:/Users/Settxi")) {
+    // ...
+}
+```
+
