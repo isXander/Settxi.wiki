@@ -1,5 +1,22 @@
 All together now! This is how you use Settxi!
 
+# Gradle
+If you want to actually use Settxi, you probably want to use a buildsystem.
+
+First, you need to add the maven repository
+```kts
+repositories {
+    maven("https://maven.isxander.dev/releases")
+}
+```
+
+And then use the dependency
+```kts
+dependencies {
+    implementation("dev.isxander.settxi:settxi-core:(latest)")
+}
+```
+
 # Basic use-case
 This demonstrates how to make a super simple settings class, no serialization, no nothing.
 
@@ -47,7 +64,6 @@ For this example, we are going to modify our [basic example](#basic-use-case) a 
 
 This class has two abstract functions, `import()` and `export()` that we have to implement.
 ```kt
-import dev.isxander.settxi.Setting
 import dev.isxander.settxi.impl.*
 import dev.isxander.settxi.serialization.SettxiConfig
 
@@ -56,6 +72,11 @@ object MySettingsObject : SettxiConfig() {
         name = "Boolean Setting"
         category = "Examples"
         description = "An example that demonstrates how to add a boolean setting"
+    }
+
+    // always remember to import AFTER defining all your settings
+    init {
+        import()
     }
 
     override fun import() {
@@ -73,3 +94,45 @@ object MySettingsObject : SettxiConfig() {
     }
 }
 ```
+
+# Serialization helpers
+Settxi has a couple modules that can help you import/export without the effort of doing it yourself.
+There are multiple libraries you can choose from, if you want to see another one added to settxi, [make an issue](https://github.com/isXander/Settxi/issues)
+## `kotlinx.serialization`
+First, you need to depend on the module
+
+```kts
+dependencies {
+    implementation("dev.isxander.settxi:settxi-core:(latest)")
+    implementation("dev.isxander.settxi:settxi-kotlinx-serialization:(latest)")
+}
+```
+
+Now, instead of [the manual way](#import-and-export-settings) you can use it by passing a `java.nio.file.Path` 
+
+```kt
+import dev.isxander.settxi.impl.*
+import dev.isxander.settxi.serialization.SettxiConfigKotlinx
+
+object MySettingsObject : SettxiConfigKotlinx(Path.of("./settxi.json")) {
+    var myBoolean by boolean(true) {
+        name = "Boolean Setting"
+        category = "Examples"
+        description = "An example that demonstrates how to add a boolean setting"
+    }
+
+    // always remember to import AFTER defining all your settings
+    init {
+        import()
+    }
+}
+```
+Voila! Settxi is now automatically saving and loading from a file using JSON!
+
+If you don't want to use the provided implementation, you can always just use the serialization helper utils provided with the extension function `kotlinx`.
+```kt
+settings.kotlinx.asJson()
+// or
+settings.kotlinx.importFromJson(jsonObject)
+```
+`settings` refers to the list provided by `ConfigProcessor` 
