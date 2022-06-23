@@ -176,3 +176,24 @@ settings.gson.asJson()
 settings.gson.importFromJson(jsonObject)
 ```
 `settings` refers to the list provided by `ConfigProcessor` 
+
+# GUI Implementations
+Settxi also gives easy utilities for displaying settings on a gui.
+## [Cloth Config](https://github.com/shedaniel/cloth-config) (Minecraft)
+This module is currently only available for [Fabric Loader](https://fabricmc.net) and [Quilt Loader](https://quiltmc.org) for 1.19
+This module requires you use `SettxiConfig` from #import-and-export-settings or #serialization-helpers
+
+First, you need to depend on the module
+
+```kts
+dependencies {
+    implementation("dev.isxander.settxi:settxi-core:(latest)")
+    implementation("dev.isxander.settxi:settxi-gui-cloth-config:(latest)")
+}
+```
+
+Then all you need to do is call the extension function `SettxiConfig.clothGui()` with a title `Text` and optionally a parent `Screen`
+
+```kt
+MySettings.clothGui(title = Text.literal("GUI Title"), parent = null) // returns Screen
+```
