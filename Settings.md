@@ -8,6 +8,14 @@ These properties are available for every implementation of settings
 - `description` - optional but highly recommended for UX
 - `shouldSave` - optional (default: `true`). Only used in serialization modules to not export the value
 
+```kt
+val mySetting by setting() {
+    name = "name goes here!"
+    category = "category goes here!"
+    description = "description goes here!"
+}
+```
+
 ## Advanced features
 ### Getter/setter
 You can optionally provide a custom getter and setter to wrap around the stored value, for example, to convert in and out of a percentage decimal.
