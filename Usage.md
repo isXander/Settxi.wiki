@@ -98,7 +98,8 @@ object MySettingsObject : SettxiConfig() {
 # Serialization helpers
 Settxi has a couple modules that can help you import/export without the effort of doing it yourself.
 There are multiple libraries you can choose from, if you want to see another one added to settxi, [make an issue](https://github.com/isXander/Settxi/issues)
-## `kotlinx.serialization`
+
+## kotlinx.serialization
 First, you need to depend on the module
 
 ```kts
@@ -134,5 +135,44 @@ If you don't want to use the provided implementation, you can always just use th
 settings.kotlinx.asJson()
 // or
 settings.kotlinx.importFromJson(jsonObject)
+```
+`settings` refers to the list provided by `ConfigProcessor` 
+
+## Gson
+First, you need to depend on the module
+
+```kts
+dependencies {
+    implementation("dev.isxander.settxi:settxi-core:(latest)")
+    implementation("dev.isxander.settxi:settxi-gson:(latest)")
+}
+```
+
+Now, instead of [the manual way](#import-and-export-settings) you can use it by passing a `java.nio.file.Path` 
+
+```kt
+import dev.isxander.settxi.impl.*
+import dev.isxander.settxi.serialization.SettxiConfigGson
+
+object MySettingsObject : SettxiConfigGson(Path.of("./settxi.json")) {
+    var myBoolean by boolean(true) {
+        name = "Boolean Setting"
+        category = "Examples"
+        description = "An example that demonstrates how to add a boolean setting"
+    }
+
+    // always remember to import AFTER defining all your settings
+    init {
+        import()
+    }
+}
+```
+Voila! Settxi is now automatically saving and loading from a file using JSON!
+
+If you don't want to use the provided implementation, you can always just use the serialization helper utils provided with the extension function `gson`.
+```kt
+settings.gson.asJson()
+// or
+settings.gson.importFromJson(jsonObject)
 ```
 `settings` refers to the list provided by `ConfigProcessor` 
