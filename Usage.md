@@ -197,3 +197,11 @@ Then all you need to do is call the extension function `SettxiConfig.clothGui()`
 ```kt
 MySettings.clothGui(title = Text.literal("GUI Title"), parent = null) // returns Screen
 ```
+
+You can also register custom `Setting` class factories too.
+
+```kt
+SettxiClothConfigGui.registerType<MyCustomSetting> { setting ->
+    // build cloth config entry
+}
+```
