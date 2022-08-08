@@ -9,7 +9,7 @@ These properties are available for every implementation of settings
 - `shouldSave` - optional (default: `true`). Only used in serialization modules to not export the value
 
 ```kt
-val mySetting by setting() {
+val mySetting by setting(default) {
     name = "name goes here!"
     category = "category goes here!"
     description = "description goes here!"
@@ -125,6 +125,14 @@ var myString by string("Hello, World!") {
 A simple setting that stores a `java.io.File` with no additional properties.
 ```kt
 var myFile by file(File("C:/Users/Settxi")) {
+    // ...
+}
+```
+
+## Path Setting
+A simple setting that stores a `java.nio.file.Path` with no additional properties.
+```kt
+var myPath by path(Paths.get("C:/Users/Settxi")) {
     // ...
 }
 ```
